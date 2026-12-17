@@ -271,7 +271,10 @@
         font-size: 0.875rem;
         font-weight: 500;
         justify-content: space-between;
-        letter-spacing: 0.08em;
+        align-items: center;
+        gap: 1rem;
+        letter-spacing: 0;
+        white-space: nowrap;
         padding: 1.5rem 1.5rem 0;
         position: relative;
         text-transform: uppercase;
@@ -285,18 +288,13 @@
       }
 
       .nav.is-floating {
-        --pointer-x: 50%;
-        --pointer-y: 50%;
-        -webkit-backdrop-filter: blur(18px) saturate(1.4);
-        backdrop-filter: blur(18px) saturate(1.4);
-        background:
-          linear-gradient(#050505 0 100%) padding-box,
-          linear-gradient(rgba(255, 255, 255, 0.14) 0 100%) border-box;
-        border: 1px solid transparent;
+        isolation: isolate;
+        background: #050505;
+        border: 0;
         border-radius: 999px;
         box-shadow:
           0 16px 45px rgba(6, 0, 10, 0.32),
-          0 0 28px rgba(215, 226, 234, 0.08) inset;
+          inset 0 0 0 1px rgba(255, 255, 255, 0.18);
         left: 1rem;
         margin: 0 auto;
         max-width: min(920px, calc(100vw - 2rem));
@@ -308,89 +306,18 @@
         z-index: 100;
       }
 
-      .nav-border-glow.is-floating {
-        isolation: isolate;
-        overflow: visible;
-      }
-
-      .nav-border-glow > .nav-edge-light {
-        border-radius: inherit;
-        content: "";
-        inset: 0;
-        opacity: 0;
+      .star-border__light {
+        display: none;
+        position: absolute;
+        inset: -48px;
+        width: calc(100% + 96px);
+        height: calc(100% + 96px);
+        z-index: -1;
         pointer-events: none;
-        position: absolute;
-        transition: opacity 460ms ease-out;
-        z-index: 0;
       }
 
-      .nav-border-glow::before,
-      .nav-border-glow::after {
-        display: none;
-      }
-
-      .nav-border-glow.is-floating:hover {
-        background:
-          linear-gradient(#050505 0 100%) padding-box,
-          radial-gradient(
-            ellipse 42% 210% at var(--pointer-x) var(--pointer-y),
-            #f5e8ff 0%,
-            #c084fc 28%,
-            #38bdf8 52%,
-            rgba(244, 114, 182, 0.58) 72%,
-            transparent 100%
-          ) border-box,
-          linear-gradient(rgba(255, 255, 255, 0.14) 0 100%) border-box;
-      }
-
-      .nav-border-glow.is-floating:hover > .nav-edge-light {
-        inset: -24px;
-        -webkit-mask-image: radial-gradient(
-          ellipse 46% 240% at var(--pointer-x) var(--pointer-y),
-          black 0%,
-          rgba(0, 0, 0, 0.82) 38%,
-          rgba(0, 0, 0, 0.32) 72%,
-          transparent 100%
-        );
-        mask-image: radial-gradient(
-          ellipse 46% 240% at var(--pointer-x) var(--pointer-y),
-          black 0%,
-          rgba(0, 0, 0, 0.82) 38%,
-          rgba(0, 0, 0, 0.32) 72%,
-          transparent 100%
-        );
-        mix-blend-mode: plus-lighter;
-        opacity: 0.84;
-        transition: none;
-      }
-
-      .nav-edge-light::before {
-        border-radius: inherit;
-        box-shadow:
-          0 0 4px rgba(216, 180, 254, 0.62),
-          0 0 14px rgba(244, 114, 182, 0.34),
-          0 0 28px rgba(56, 189, 248, 0.22);
-        content: "";
-        inset: 24px;
-        position: absolute;
-      }
-
-      .nav-border-glow > a {
-        position: relative;
-        z-index: 2;
-      }
-
-      .low-power .nav-border-glow > .nav-edge-light {
-        display: none;
-      }
-
-      @media (hover: none) {
-        .nav-border-glow.is-floating {
-          background:
-            linear-gradient(#050505 0 100%) padding-box,
-            linear-gradient(90deg, #c084fc, #f472b6, #38bdf8) border-box;
-        }
-      }
+      .nav.is-floating .star-border__light { display: block; }
+      .nav a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
       .nav a {
         position: relative;
@@ -542,12 +469,7 @@
       }
 
       .color-bends-layer {
-        --bend-x: 50%;
-        --bend-y: 50%;
-        --bend-shift-x: 0px;
-        --bend-shift-y: 0px;
         background:
-          radial-gradient(circle at var(--bend-x) var(--bend-y), rgba(0, 255, 209, 0.22), transparent 18rem),
           linear-gradient(112deg, rgba(255, 92, 122, 0.1), rgba(138, 92, 255, 0.14), rgba(0, 255, 209, 0.08));
         inset: 0;
         overflow: hidden;
@@ -572,7 +494,7 @@
         mix-blend-mode: screen;
         opacity: 0.38;
         position: absolute;
-        transform: translate3d(calc(var(--bend-shift-x) + var(--bend-x-base, 0px)), calc(var(--bend-shift-y) + var(--bend-y-base, 0px)), 0) rotate(var(--bend-rotate, 0deg)) scale(var(--bend-scale, 1));
+        transform: translate3d(var(--bend-x-base, 0px), var(--bend-y-base, 0px), 0) rotate(var(--bend-rotate, 0deg)) scale(var(--bend-scale, 1));
         width: var(--bend-width, 86vmax);
         height: var(--bend-height, 36vmax);
       }
@@ -620,17 +542,21 @@
 
       @keyframes colorBendsDrift {
         0% {
-          transform: translate3d(calc(var(--bend-shift-x) + var(--bend-x-base, 0px)), calc(var(--bend-shift-y) + var(--bend-y-base, 0px)), 0) rotate(var(--bend-rotate, 0deg)) scale(var(--bend-scale, 1));
+          transform: translate3d(var(--bend-x-base, 0px), var(--bend-y-base, 0px), 0) rotate(var(--bend-rotate, 0deg)) scale(var(--bend-scale, 1));
         }
         50% {
-          transform: translate3d(calc(var(--bend-shift-x) + var(--bend-x-base, 0px) + 3%), calc(var(--bend-shift-y) + var(--bend-y-base, 0px) - 2%), 0) rotate(calc(var(--bend-rotate, 0deg) + 26deg)) scale(calc(var(--bend-scale, 1) + 0.08));
+          transform: translate3d(calc(var(--bend-x-base, 0px) + 3%), calc(var(--bend-y-base, 0px) - 2%), 0) rotate(calc(var(--bend-rotate, 0deg) + 26deg)) scale(calc(var(--bend-scale, 1) + 0.08));
         }
         100% {
-          transform: translate3d(calc(var(--bend-shift-x) + var(--bend-x-base, 0px) - 2%), calc(var(--bend-shift-y) + var(--bend-y-base, 0px) + 2%), 0) rotate(calc(var(--bend-rotate, 0deg) - 18deg)) scale(calc(var(--bend-scale, 1) + 0.02));
+          transform: translate3d(calc(var(--bend-x-base, 0px) - 2%), calc(var(--bend-y-base, 0px) + 2%), 0) rotate(calc(var(--bend-rotate, 0deg) - 18deg)) scale(calc(var(--bend-scale, 1) + 0.02));
         }
       }
 
       .marquee-stack {
+        cursor: grab;
+        touch-action: pan-y pinch-zoom;
+        -webkit-user-select: none;
+        user-select: none;
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
@@ -638,6 +564,9 @@
         width: 100%;
         z-index: 1;
       }
+
+      .marquee-row-shell:active { cursor: grabbing; }
+      .marquee-item { pointer-events: none; }
 
       .marquee-row-shell {
         overflow: hidden;
@@ -1073,10 +1002,9 @@
         }
 
         .nav {
-          font-size: clamp(0.67rem, 2.9vw, 0.78rem);
-          gap: 0.45rem;
-          letter-spacing: 0.05em;
-          padding: 1.1rem 1rem 0;
+          font-size: 12px;
+          gap: 4px;
+          padding: 1.1rem 0.875rem 0;
         }
 
         .nav a {
@@ -1089,6 +1017,15 @@
           padding: 0.8rem 0.82rem;
           right: 0.5rem;
           top: 0.5rem;
+        }
+
+        @media (max-width: 395px) {
+          .nav { font-size: 11px; padding-inline: 10px; }
+          .nav.is-floating { padding-inline: 10px; }
+        }
+        @media (max-width: 359px) {
+          .nav { font-size: 10px; gap: 2px; }
+          .nav.is-floating { left: 4px; right: 4px; max-width: calc(100% - 8px); padding-inline: 8px; }
         }
 
         .hero-title-shell {
@@ -1427,6 +1364,9 @@
 
       }
     </style>
+    <link rel="stylesheet" href="ai-backed.css">
+    <script defer src="star-border.js"></script>
+    <script defer src="ai-backed.js"></script>
   </head>
   <body class="is-opening">
     <div class="opening" id="opening" aria-hidden="true">
@@ -1452,11 +1392,12 @@
         </video>
         <img class="hero-poster" src="hero-video-poster.jpg" alt="" fetchpriority="high" loading="eager" decoding="sync">
         <div class="hero-overlay"></div>
-        <nav class="nav nav-border-glow fade" style="--x: 0; --y: -20px; --pointer-x: 50%; --pointer-y: 50%;">
-          <span class="nav-edge-light" aria-hidden="true"></span>
+        <nav class="nav fade" style="--x: 0; --y: -20px;" aria-label="Main">
+          <canvas class="star-border__light" aria-hidden="true"></canvas>
           <a href="#about">About</a>
           <a href="#skills">SKILLS</a>
           <a href="#projects">Projects</a>
+          <a href="#ai-backed">AI-backed</a>
           <a href="contact.html">Contact</a>
         </nav>
         <div class="hero-title-shell">
@@ -1588,7 +1529,67 @@
         </div>
       </div>
       </section>
+    
+      <section class="portfolio" lang="zh-CN" id="ai-backed" aria-label="AI-backed" tabindex="-1">
+        <div class="aero-shards" aria-hidden="true"></div>
+        <h2 class="hero-heading ai-heading" lang="en">AI-backed</h2>
+        <div class="shelf">
+          <section class="deck plans" aria-labelledby="plan-title">
+            <button class="trigger" type="button" aria-labelledby="plan-title" aria-expanded="false"></button>
+            <h2 class="caption" id="plan-title">彩平图</h2>
+          </section>
+          <section class="deck su-deck" aria-labelledby="deck-title">
+            <button class="trigger" type="button" aria-labelledby="deck-title" aria-expanded="false"></button>
+            <h2 class="caption" id="deck-title">SU模型与效果图对比</h2>
+          </section>
+          <section class="deck moods" aria-labelledby="mood-title">
+            <button class="trigger" type="button" aria-labelledby="mood-title" aria-expanded="false"></button>
+            <h2 class="caption" id="mood-title">软装情绪板</h2>
+          </section>
+          <section class="deck drawings" aria-labelledby="drawing-title">
+            <button class="trigger" type="button" aria-labelledby="drawing-title" aria-expanded="false"></button>
+            <h2 class="caption" id="drawing-title">施工图</h2>
+          </section>
+        </div>
+      </section>
     </main>
+    <dialog lang="zh-CN" class="comparison" aria-label="SU模型与效果图对比">
+    <section class="viewer" data-mode="slide">
+      <div class="stage" aria-label="图片对比画布">
+        <div class="pane">
+          <div class="plane"><img alt="SketchUp 模型" draggable="false"><img class="after" alt="效果图" draggable="false"></div>
+          <div class="divider" tabindex="0" role="slider" aria-label="对比分界线" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span>
+          </div>
+        </div>
+        <div class="pane" hidden><div class="plane"><img alt="效果图" draggable="false"></div></div>
+      </div>
+      <div class="chrome">
+        <div class="toolbar" role="group" aria-label="对比模式">
+          <button class="tool mode" type="button" data-set-mode="parallel" title="并排" aria-label="并排" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg><span>并排</span></button>
+          <button class="tool mode" type="button" data-set-mode="slide" title="滑动" aria-label="滑动" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 6H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3m8-12h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3"/></svg><span>滑动</span></button>
+          <button class="tool mode" type="button" data-set-mode="opacity" title="透明叠加" aria-label="透明叠加" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg><span>透明</span></button>
+          <button class="tool mode" type="button" data-set-mode="flip" title="点按切换" aria-label="点按切换" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17V5a2 2 0 0 1 4 0v7l3 1 3 1v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-4-2l-4-5a2 2 0 0 1 3-2l2 2"/></svg><span>点按</span></button>
+          <button class="tool close" type="button" title="关闭（Esc）" aria-label="关闭查看器"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <nav class="sheet-nav" aria-label="图册翻页" hidden>
+        <div class="sheet-info" role="status" aria-atomic="true"><span class="sheet-count"></span><span class="sheet-name"></span></div>
+        <button class="sheet-arrow prev" type="button" aria-label="上一张" title="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="sheet-arrow next" type="button" aria-label="下一张" title="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </nav>
+      <p class="source-note" hidden></p>
+      <div class="bottom">
+        <label class="blend-control" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg><input aria-label="渲染图透明度" type="range" min="0" max="100" value="50"></label>
+        <div class="zoom-tools" role="group" aria-label="缩放">
+          <button class="tool" type="button" data-zoom="out" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output class="zoom-level" aria-label="缩放比例">100%</output>
+          <button class="tool" type="button" data-zoom="in" title="放大" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></button>
+          <button class="tool" type="button" data-zoom="reset" title="重置视图" aria-label="重置视图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </dialog>
 
     <script>
       const marqueeImages = [
@@ -1742,47 +1743,132 @@
       } else {
         marqueeMediaNearViewport = true;
       }
-      let marqueeParallax = 0;
-      let marqueeStart = null;
+      const tracks = Array.from(rows, row => ({
+        row, shell: row.parentElement, direction: row.dataset.direction === "left" ? 1 : -1,
+        width: 0, x: 0, momentum: 0, drag: null
+      }));
       let marqueeFrame = 0;
       let marqueeIsVisible = false;
+      let previousFrame = null;
+      let previousScroll = window.scrollY;
 
-      function animateMarquee(time) {
-        if (marqueeStart === null) marqueeStart = time;
-        const elapsed = (time - marqueeStart) / 1000;
-
-        rows.forEach((row, index) => {
-          const cycleWidth = row.scrollWidth / marqueeCopies;
-          if (!cycleWidth) return;
-          const base = index === 0 ? marqueeParallax - 200 : -(marqueeParallax - 200);
-          const loop = (elapsed * 42) % cycleWidth;
-          const x = index === 0 ? base - loop : base - cycleWidth + loop;
-          row.style.transform = `translate3d(${x}px, 0, 0)`;
-        });
-
-        marqueeFrame = marqueeIsVisible ? requestAnimationFrame(animateMarquee) : 0;
+      function moveTrack(track, delta) {
+        if (!track.width) return;
+        track.x = (track.x + delta) % track.width;
+        if (track.x > 0) track.x -= track.width;
+        track.row.style.transform = `translate3d(${track.x}px, 0, 0)`;
       }
 
-      function startMarqueeLoop() {
-        if (marqueeFrame) return;
-        marqueeStart = null;
+      function measureMarquee() {
+        // Include the gap and fractional mobile widths in each cycle.
+        for (const track of tracks) {
+          const items = track.row.children;
+          const width = items[items.length / marqueeCopies].getBoundingClientRect().left
+            - items[0].getBoundingClientRect().left;
+          if (!width) continue;
+          track.x = track.width ? track.x * width / track.width : -200 * track.direction;
+          track.width = width;
+          moveTrack(track, 0);
+        }
+      }
+      measureMarquee();
+      if ("ResizeObserver" in window) {
+        const sizes = new ResizeObserver(measureMarquee);
+        tracks.forEach(({ row }) => {
+          sizes.observe(row);
+          sizes.observe(row.firstElementChild);
+        });
+      } else {
+        window.addEventListener("resize", measureMarquee);
+      }
+
+      function animateMarquee(time) {
+        const dt = Math.min(50, time - (previousFrame ?? time)) / 1000;
+        previousFrame = time;
+        const scroll = window.scrollY;
+        const decay = Math.exp(-4 * dt);
+        const drift = (scroll - previousScroll) * .3 - 42 * dt;
+        previousScroll = scroll;
+        for (const track of tracks) {
+          if (track.drag?.moved) continue;
+          moveTrack(track, drift * track.direction + track.momentum * (1 - decay) / 4);
+          track.momentum *= decay;
+          if (Math.abs(track.momentum) < 2) track.momentum = 0;
+        }
         marqueeFrame = requestAnimationFrame(animateMarquee);
       }
 
+      function releaseTrack(track) {
+        const id = track.drag?.id;
+        track.drag = null;
+        if (id != null && track.shell.hasPointerCapture(id)) track.shell.releasePointerCapture(id);
+      }
+
+      function syncMarquee() {
+        if (marqueeFrame) cancelAnimationFrame(marqueeFrame);
+        marqueeFrame = 0;
+        previousFrame = null;
+        previousScroll = window.scrollY;
+        if (marqueeIsVisible && !document.hidden) {
+          marqueeFrame = requestAnimationFrame(animateMarquee);
+        } else {
+          for (const track of tracks) {
+            releaseTrack(track);
+            track.momentum = 0;
+          }
+        }
+      }
+
+      for (const track of tracks) {
+        const { shell } = track;
+        shell.addEventListener("pointerdown", event => {
+          if (track.drag || event.button !== 0) return;
+          track.drag = {
+            id: event.pointerId, x: event.clientX, time: event.timeStamp, moved: false, velocity: 0
+          };
+          shell.setPointerCapture(event.pointerId);
+        });
+
+        shell.addEventListener("pointermove", event => {
+          const drag = track.drag;
+          if (!drag || drag.id !== event.pointerId) return;
+          const dx = event.clientX - drag.x;
+          if (!drag.moved && Math.abs(dx) < 5) return;
+          const dt = Math.max(1, event.timeStamp - drag.time);
+          const speed = Math.max(-2600, Math.min(2600, dx * 1000 / dt));
+          drag.velocity += (speed - drag.velocity) * (1 - Math.exp(-dt / 35));
+          drag.x = event.clientX;
+          drag.time = event.timeStamp;
+          drag.moved = true;
+          track.momentum = 0;
+          moveTrack(track, dx);
+        });
+
+        function finishDrag(event) {
+          const drag = track.drag;
+          if (!drag || drag.id !== event.pointerId) return;
+          if (drag.moved && event.type === "pointerup") {
+            const idle = Math.max(0, event.timeStamp - drag.time - 16);
+            track.momentum = drag.velocity * Math.max(0, 1 - idle / 85);
+          }
+          releaseTrack(track);
+        }
+        for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+          shell.addEventListener(type, finishDrag);
+        }
+      }
+      window.addEventListener("blur", () => tracks.forEach(releaseTrack));
+      document.addEventListener("visibilitychange", syncMarquee);
+
       if ("IntersectionObserver" in window) {
         const marqueeLoopObserver = new IntersectionObserver((entries) => {
-          marqueeIsVisible = entries.some((entry) => entry.isIntersecting);
-          if (marqueeIsVisible) {
-            startMarqueeLoop();
-          } else if (marqueeFrame) {
-            cancelAnimationFrame(marqueeFrame);
-            marqueeFrame = 0;
-          }
+          marqueeIsVisible = entries.some(entry => entry.isIntersecting);
+          syncMarquee();
         }, { rootMargin: "160px 0px", threshold: 0.01 });
         marqueeLoopObserver.observe(document.getElementById("marquee"));
       } else {
         marqueeIsVisible = true;
-        startMarqueeLoop();
+        syncMarquee();
       }
 
       const text = "2024.04-2026.06 任职专业室内设计工作室，深耕国内家装、工装及海外纯设计项目。国内承接纯设计与全案落地项目；24-25 年与澳洲本地施工方合作服务澳洲多地华人客户，26 年联动上海设计师完成马来西亚别墅、大平层的纯设计。负责辅助完成前期方案的平面绘图、SU 精细化建模与效果图制作，部分国内项目的施工图绘制。工作流紧跟行业技术迭代，从 D5 渲染升级为 SU 精模 + AI 出图并落地实操，兼具创意表达、图纸深化与现场落地协同能力。";
@@ -2219,65 +2305,13 @@
       runOpeningAnimation();
       initScrollAnimations();
 
-      const marquee = document.getElementById("marquee");
       const nav = document.querySelector(".nav");
       const chars = [...document.querySelectorAll(".animated-char")];
       const spaces = [...document.querySelectorAll(".project-space")];
-      let navGlowFrame = 0;
-      let latestNavPointer = null;
-      let navGlowCurrentX = null;
-      let navGlowCurrentY = null;
-
-      function updateNavBorderGlow() {
-        navGlowFrame = 0;
-        if (!latestNavPointer || !nav.classList.contains("is-floating")) return;
-        if (navGlowCurrentX === null || navGlowCurrentY === null) {
-          navGlowCurrentX = latestNavPointer.x;
-          navGlowCurrentY = latestNavPointer.y;
-        } else {
-          navGlowCurrentX += (latestNavPointer.x - navGlowCurrentX) * 0.34;
-          navGlowCurrentY += (latestNavPointer.y - navGlowCurrentY) * 0.34;
-        }
-        const rect = nav.getBoundingClientRect();
-        const x = navGlowCurrentX - rect.left;
-        const y = navGlowCurrentY - rect.top;
-        const pointerX = Math.max(0, Math.min(100, (x / Math.max(rect.width, 1)) * 100));
-        const pointerY = Math.max(0, Math.min(100, (y / Math.max(rect.height, 1)) * 100));
-        nav.style.setProperty("--pointer-x", `${pointerX.toFixed(3)}%`);
-        nav.style.setProperty("--pointer-y", `${pointerY.toFixed(3)}%`);
-        if (
-          Math.abs(latestNavPointer.x - navGlowCurrentX) > 0.2 ||
-          Math.abs(latestNavPointer.y - navGlowCurrentY) > 0.2
-        ) {
-          navGlowFrame = requestAnimationFrame(updateNavBorderGlow);
-        }
-      }
-
-      nav.addEventListener("pointermove", (event) => {
-        latestNavPointer = { x: event.clientX, y: event.clientY };
-        if (!navGlowFrame) navGlowFrame = requestAnimationFrame(updateNavBorderGlow);
-      }, { passive: true });
-      nav.addEventListener("pointerleave", () => {
-        latestNavPointer = null;
-        navGlowCurrentX = null;
-        navGlowCurrentY = null;
-        if (navGlowFrame) cancelAnimationFrame(navGlowFrame);
-        navGlowFrame = 0;
-        nav.style.setProperty("--pointer-x", "50%");
-        nav.style.setProperty("--pointer-y", "50%");
-      }, { passive: true });
-
       let lastTextProgress = -1;
       function updateScrollEffects() {
         const shouldFloatNav = window.scrollY >= window.innerHeight * 0.85;
         nav.classList.toggle("is-floating", shouldFloatNav);
-        if (!shouldFloatNav) {
-          nav.style.setProperty("--pointer-x", "50%");
-          nav.style.setProperty("--pointer-y", "50%");
-        }
-
-        const marqueeTop = marquee.offsetTop;
-        marqueeParallax = (window.scrollY - marqueeTop + window.innerHeight) * 0.3;
 
         const textRect = textNode.getBoundingClientRect();
         const start = window.innerHeight * 0.8;
@@ -2330,38 +2364,6 @@
       window.addEventListener("scroll", requestScrollEffects, { passive: true });
       window.addEventListener("resize", requestScrollEffects);
       updateScrollEffects();
-
-      const colorBendsLayers = document.querySelectorAll(".color-bends-layer");
-      function updateColorBendsPointer(event) {
-        colorBendsLayers.forEach((layer) => {
-          const rect = layer.getBoundingClientRect();
-          const inside =
-            event.clientX >= rect.left &&
-            event.clientX <= rect.right &&
-            event.clientY >= rect.top &&
-            event.clientY <= rect.bottom;
-          if (!inside) return;
-          const x = (event.clientX - rect.left) / Math.max(rect.width, 1);
-          const y = (event.clientY - rect.top) / Math.max(rect.height, 1);
-          layer.style.setProperty("--bend-x", `${x * 100}%`);
-          layer.style.setProperty("--bend-y", `${y * 100}%`);
-          layer.style.setProperty("--bend-shift-x", `${(x - 0.5) * 90}px`);
-          layer.style.setProperty("--bend-shift-y", `${(y - 0.5) * 70}px`);
-        });
-      }
-
-      let pointerFrame = 0;
-      let latestPointerEvent = null;
-      function requestColorBendsPointer(event) {
-        if (lowPowerMode) return;
-        latestPointerEvent = event;
-        if (pointerFrame) return;
-        pointerFrame = requestAnimationFrame(() => {
-          updateColorBendsPointer(latestPointerEvent);
-          pointerFrame = 0;
-        });
-      }
-      window.addEventListener("pointermove", requestColorBendsPointer, { passive: true });
 
       const heroLoopVideo = document.querySelector(".hero-loop");
       let heroVideoInView = true;
